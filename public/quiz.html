@@ -3,237 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Quiz Generator</title>
+    <meta name="theme-color" content="#f4f0e8">
+    <title>のみものフラッグ工房</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="quiz.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>ITパスポート対策クイズ</h1>
-        </div>
+    <main class="container">
+        <header class="header">
+            <div class="brand-copy">
+                <p class="eyebrow">DRINK FLAG STUDIO</p>
+                <h1>のみものフラッグ工房</h1>
+            </div>
+            <span class="header-note">つくって、かざろう。</span>
+        </header>
 
-        <div class="quiz-container">
-            <!-- クイズ設定画面 -->
-            <div class="quiz-setup" id="quizSetup">
-                <div class="form-group">
-                    <label for="quizTitle">クイズのタイトル:</label>
-                    <input type="text" id="quizTitle" placeholder="例: ITパスポート対策クイズ" value="ITパスポート対策クイズ">
+        <section class="workbench" aria-labelledby="pageTitle">
+            <div class="workbench-heading">
+                <p class="eyebrow">YOUR FAVORITE, YOUR FLAG</p>
+                <h2 id="pageTitle">好きな飲み物を、<br class="mobile-break">三角の旗にしよう。</h2>
+                <p>飲み物を入力すると、色や模様をAIがデザイン。<br class="desktop-break">旗に絵を描いたり、シールを動かして仕上げられます。</p>
+            </div>
+
+            <form class="drink-form" id="drinkForm">
+                <label for="drinkInput">好きな飲み物</label>
+                <div class="drink-input-row">
+                    <input id="drinkInput" name="drink" type="text" maxlength="100" required autocomplete="off"
+                           placeholder="例：抹茶ラテ、レモネード、ミルクティー">
+                    <button class="btn generate-button" id="generateButton" type="submit">旗をデザイン</button>
                 </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="questionCount">問題数:</label>
-                        <input type="number" id="questionCount" min="1" max="20" value="5">
+                <p class="input-hint">色や模様のテーマを入力してね。</p>
+            </form>
+
+            <div class="studio-grid">
+                <section class="flag-preview-panel" aria-labelledby="previewTitle">
+                    <div class="panel-topline">
+                        <div>
+                            <p class="eyebrow">FLAG PREVIEW</p>
+                            <h3 id="previewTitle">できあがりイメージ</h3>
+                        </div>
                     </div>
-                    
-                    <div class="form-group">
-                        <button class="btn" onclick="generateQuiz()">クイズを生成</button>
+                    <div class="flag-stage" id="flagStage" aria-live="polite">
+                        <div class="flag-empty" id="flagEmpty">
+                            <p>飲み物を入力すると<br>三角の旗ができるよ</p>
+                        </div>
                     </div>
+                </section>
+
+                <section class="decorate-panel" aria-labelledby="decorateTitle">
+                    <div class="panel-topline">
+                        <div>
+                            <p class="eyebrow">MAKE IT YOURS</p>
+                            <h3 id="decorateTitle">デコをプラス</h3>
+                        </div>
+                    </div>
+                    <p class="panel-description">旗に直接描いたり、シールをドラッグして動かせます。</p>
+                    <div class="drawing-tools" aria-label="描画ツール">
+                        <button class="tool-button" id="drawModeButton" type="button" aria-pressed="false" disabled>ペンで描く</button>
+                        <label class="color-tool" for="toolColor">色<input id="toolColor" type="color" value="#d47758" disabled></label>
+                        <label class="size-tool" for="brushSize">太さ<input id="brushSize" type="range" min="2" max="18" value="7" disabled></label>
+                        <button class="tool-button secondary-tool" id="undoDrawingButton" type="button" disabled>1つ戻す</button>
+                        <button class="tool-button secondary-tool" id="clearDrawingButton" type="button" disabled>線を消す</button>
+                    </div>
+                    <p class="sticker-heading">シール <span class="decor-count" id="decorCount">0 / 8</span></p>
+                    <div class="decor-picker" id="decorPicker" role="group" aria-label="追加するシール"></div>
+                    <div class="added-decorations" id="addedDecorations" aria-live="polite">
+                        <p class="empty-decor">シールはまだありません</p>
+                    </div>
+
+                    <form class="save-form" id="saveForm" hidden>
+                        <label for="flagNameInput">この旗に名前をつけよう</label>
+                        <input id="flagNameInput" name="flagName" type="text" maxlength="40" required autocomplete="off"
+                               placeholder="例：朝のレモンソーダ">
+                        <p class="save-drink-note">イメージした飲み物：<strong id="saveDrinkName"></strong></p>
+                        <button class="btn save-button" id="saveButton" type="submit">この旗を保存</button>
+                        <p class="save-hint">保存した旗はこのページに残ります。</p>
+                    </form>
+                </section>
+            </div>
+        </section>
+
+        <section class="gallery-section" id="gallerySection" aria-labelledby="galleryTitle">
+            <div class="gallery-heading">
+                <div>
+                    <p class="eyebrow">YOUR FLAG COLLECTION</p>
+                    <h2 id="galleryTitle">保存したフラッグ <span class="gallery-count" id="galleryCount">0</span></h2>
                 </div>
+                <p class="gallery-tip">横にスクロールして見られます <span aria-hidden="true">↔</span></p>
             </div>
+            <div class="gallery-empty" id="galleryEmpty">完成した旗を保存すると、ここに並びます。</div>
+            <div class="saved-gallery" id="savedGallery" aria-label="保存したフラッグの一覧" tabindex="0"></div>
+        </section>
 
-            <!-- クイズ実行画面 -->
-            <div class="quiz-playing" id="quizPlaying">
-                <div class="quiz-progress" id="quizProgress"></div>
-                <h2 id="quizTitleDisplay"></h2>
-                
-                <div class="question" id="currentQuestion"></div>
-                
-                <ul class="selections" id="selections"></ul>
-                
-                <div class="answer-feedback" id="answerFeedback"></div>
-                
-                <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">次の問題</button>
-                <button class="btn" id="finishBtn" onclick="showResults()" style="display: none;">結果を見る</button>
-            </div>
+        <p class="status" id="status" role="status" aria-live="polite">好きな飲み物を入力して、フラッグを作ってみよう。</p>
+        <div class="loading" id="loading" role="status" aria-live="polite" hidden>飲み物にぴったりの旗を考えています…</div>
+    </main>
 
-            <!-- 結果画面 -->
-            <div class="quiz-results" id="quizResults">
-                <h2>クイズ結果</h2>
-                <div class="score" id="finalScore"></div>
-                <button class="btn" onclick="restartQuiz()">新しいクイズを作成</button>
-            </div>
-        </div>
-
-        <div class="status" id="status">Ready</div>
-        <div class="loading" id="loading">クイズを生成中...</div>
-    </div>
-
-    <script>
-        let quizData = [];
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let selectedAnswer = null;
-        let hasAnswered = false;
-
-        // 初期化
-        document.addEventListener('DOMContentLoaded', function() {
-            updateStatus();
-        });
-
-        // ステータス更新
-        function updateStatus() {
-            const statusEl = document.getElementById('status');
-            statusEl.textContent = 'Ready to generate ITパスポート quiz';
-            statusEl.style.color = '#28a745';
-        }
-
-        // クイズ生成
-        async function generateQuiz() {
-            const title = document.getElementById('quizTitle').value.trim();
-            const count = parseInt(document.getElementById('questionCount').value);
-
-            if (!title || count < 1) {
-                alert('すべての項目を正しく入力してください');
-                return;
-            }
-
-            document.getElementById('loading').classList.add('show');
-
-            try {
-                const response = await fetch('/api/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        title: title,
-                        count: count
-                    })
-                });
-
-                if (!response.ok) {
-                    const error = await response.json();
-                    throw new Error(error.error || 'API error');
-                }
-
-                const data = await response.json();
-                quizData = data.data;
-
-                if (!Array.isArray(quizData) || quizData.length === 0) {
-                    throw new Error('Invalid quiz data format');
-                }
-
-                currentQuestionIndex = 0;
-                score = 0;
-                document.getElementById('quizTitleDisplay').textContent = data.title;
-                startQuiz();
-                
-            } catch (error) {
-                console.error('Error:', error);
-                alert('クイズの生成に失敗しました: ' + error.message);
-            } finally {
-                document.getElementById('loading').classList.remove('show');
-            }
-        }
-
-        // クイズ開始
-        function startQuiz() {
-            document.getElementById('quizSetup').style.display = 'none';
-            document.getElementById('quizPlaying').style.display = 'block';
-            document.getElementById('quizResults').style.display = 'none';
-            showQuestion();
-        }
-
-        // 問題表示
-        function showQuestion() {
-            if (currentQuestionIndex >= quizData.length) {
-                showResults();
-                return;
-            }
-
-            const question = quizData[currentQuestionIndex];
-            hasAnswered = false;
-            selectedAnswer = null;
-
-            document.getElementById('quizProgress').textContent = 
-                `問題 ${currentQuestionIndex + 1} / ${quizData.length}`;
-            
-            document.getElementById('currentQuestion').textContent = question.question;
-            
-            const selectionsEl = document.getElementById('selections');
-            selectionsEl.innerHTML = '';
-            
-            question.selections.forEach((selection, index) => {
-                const li = document.createElement('li');
-                li.className = 'selection-item';
-                li.textContent = selection;
-                li.onclick = () => selectAnswer(index);
-                selectionsEl.appendChild(li);
-            });
-
-            document.getElementById('answerFeedback').style.display = 'none';
-            document.getElementById('nextBtn').style.display = 'none';
-            document.getElementById('finishBtn').style.display = 'none';
-        }
-
-        // 答え選択
-        function selectAnswer(index) {
-            if (hasAnswered) return;
-
-            selectedAnswer = index;
-            hasAnswered = true;
-
-            const question = quizData[currentQuestionIndex];
-            const correctAnswer = question.answer;
-            const isCorrect = selectedAnswer === correctAnswer;
-
-            if (isCorrect) {
-                score++;
-            }
-
-            const selectionItems = document.querySelectorAll('.selection-item');
-            selectionItems.forEach((item, i) => {
-                item.onclick = null;
-                if (i === correctAnswer) {
-                    item.classList.add('correct');
-                } else if (i === selectedAnswer && !isCorrect) {
-                    item.classList.add('incorrect');
-                }
-            });
-
-            const feedback = document.getElementById('answerFeedback');
-            feedback.style.display = 'block';
-            if (isCorrect) {
-                feedback.className = 'answer-feedback correct';
-                feedback.textContent = '正解！';
-            } else {
-                feedback.className = 'answer-feedback incorrect';
-                feedback.textContent = `不正解。正解は「${question.selections[correctAnswer]}」です。`;
-            }
-
-            if (currentQuestionIndex < quizData.length - 1) {
-                document.getElementById('nextBtn').style.display = 'inline-block';
-            } else {
-                document.getElementById('finishBtn').style.display = 'inline-block';
-            }
-        }
-
-        // 次の問題
-        function nextQuestion() {
-            currentQuestionIndex++;
-            showQuestion();
-        }
-
-        // 結果表示
-        function showResults() {
-            document.getElementById('quizPlaying').style.display = 'none';
-            document.getElementById('quizResults').style.display = 'block';
-            
-            const percentage = Math.round((score / quizData.length) * 100);
-            document.getElementById('finalScore').textContent = 
-                `${score} / ${quizData.length} 問正解 (${percentage}%)`;
-        }
-
-        // クイズリスタート
-        function restartQuiz() {
-            document.getElementById('quizResults').style.display = 'none';
-            document.getElementById('quizSetup').style.display = 'block';
-            quizData = [];
-            currentQuestionIndex = 0;
-            score = 0;
-        }
-    </script>
+    <script src="flag-studio.js"></script>
 </body>
 </html>
